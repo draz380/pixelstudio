@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="بكسل استديو - شركة رائدة في تصميم وتطوير الحلول الرقمية الإبداعية. نصنع تجارب رقمية استثنائية تجمع بين الإبداع والتقنية.">
+  <meta name="keywords" content="بكسل استديو, تصميم مواقع, تطوير برمجيات, تجربة مستخدم, حلول رقمية, ذكاء اصطناعي">
+  <meta name="author" content="Pixel Studio">
+  <title>بكسل استديو | Pixel Studio - حيث الإبداع يلتقي التقنية</title>
+  
+  <!-- Bootstrap 5 RTL + Icons + Fonts + AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    /* ============================================
+       بكسل استديو - التصميم الرسمي بالألوان المخصصة
+       الألوان:
+       - الأزرق العميق: #0F1D38 , #1A3A5F
+       - الأزرق السماوي: #00B4D8 , #48CAE4
+       - الأرجواني: #7209B7 , #B5179E
+       - الذهبي: #FFB703 , #FCA311
+    ============================================ */
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #f8f9fc 0%, #ffffff 100%);
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #00B4D8, #7209B7);
+      border-radius: 10px;
+    }
+    
+    /* ========== Navbar ========== */
+    .navbar {
+      background: rgba(15, 29, 56, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 0.8rem 0;
+      transition: 0.3s;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, #00B4D8, #7209B7, #FFB703);
+      border-image-slice: 1;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #00B4D8, #7209B7, #FFB703);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-link {
+      font-weight: 600;
+      margin: 0 0.6rem;
+      color: #cbd5e1 !important;
+      transition: 0.3s;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      right: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, #00B4D8, #7209B7, #FFB703);
+      border-radius: 3px;
+      transition: 0.3s;
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #FFB703 !important;
+    }
+    
+    /* ========== Hero Section - النص في المنتصف بدون صورة ========== */
+    .hero {
+      background: linear-gradient(135deg, #0F1D38 0%, #1A3A5F 50%, #0F1D38 100%);
+      position: relative;
+      padding: 160px 0 140px;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0,180,216,0.15) 0%, rgba(114,9,183,0.1) 50%, transparent 70%);
+      border-radius: 50%;
+      animation: floatGlow 10s infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -5%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255,183,3,0.1) 0%, rgba(0,180,216,0.05) 70%);
+      border-radius: 50%;
+      animation: floatGlow2 12s infinite;
+    }
+    @keyframes floatGlow {
+      0%,100%{ transform: translate(0,0); }
+      50%{ transform: translate(40px, -30px); }
+    }
+    @keyframes floatGlow2 {
+      0%,100%{ transform: translate(0,0); }
+      50%{ transform: translate(-50px, 20px); }
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,180,216,0.2);
+      color: #48CAE4;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(0,180,216,0.3);
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: white;
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+    }
+    .hero .gradient-text {
+      background: linear-gradient(135deg, #00B4D8, #7209B7, #FFB703);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero .lead {
+      font-size: 1.25rem;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    .hero-buttons {
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .btn-primary-gradient {
+      background: linear-gradient(95deg, #00B4D8, #7209B7);
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      color: white;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(0,180,216,0.3);
+    }
+    .btn-primary-gradient:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(114,9,183,0.4);
+      background: linear-gradient(95deg, #48CAE4, #B5179E);
+    }
+    .btn-outline-gold {
+      border: 2px solid #FFB703;
+      background: transparent;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      color: #FFB703;
+      transition: 0.3s;
+    }
+    .btn-outline-gold:hover {
+      background: #FFB703;
+      color: #0F1D38;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255,183,3,0.3);
+    }
+    
+    /* ========== Section Headers ========== */
+    .section-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(0,180,216,0.1), rgba(114,9,183,0.1));
+      color: #7209B7;
+      padding: 5px 18px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border-right: 3px solid #FFB703;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #0F1D38;
+      margin-bottom: 1rem;
+    }
+    .section-title span {
+      background: linear-gradient(135deg, #00B4D8, #7209B7, #FFB703);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section-subtitle {
+      color: #475569;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* ========== Cards الخدمات ========== */
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.4s;
+      box-shadow: 0 10px 30px rgba(15,29,56,0.05);
+      border: 1px solid rgba(0,180,216,0.15);
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #00B4D8, #7209B7, #FFB703);
+      transform: scaleX(0);
+      transition: 0.4s;
+    }
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: #FFB703;
+      box-shadow: 0 20px 40px rgba(0,180,216,0.12);
+    }
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #0F1D38, #1A3A5F);
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.2rem;
+      color: #FFB703;
+      transition: 0.3s;
+    }
+    .service-card:hover .service-icon {
+      background: linear-gradient(135deg, #00B4D8, #7209B7);
+      color: white;
+      transform: scale(1.05);
+    }
+    .service-card h4 {
+      color: #0F1D38;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    
+    /* ========== About Section ========== */
+    .about-stats {
+      background: linear-gradient(135deg, #0F1D38, #1A3A5F);
+      border-radius: 28px;
+      padding: 2rem;
+      color: white;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #FFB703;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.2rem;
+    }
+    .feature-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #00B4D8, #7209B7);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+    
+    /* ========== Gallery ========== */
+    .gallery-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: 0.4s;
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+    .gallery-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(114,9,183,0.2);
+    }
+    .gallery-card:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(15,29,56,0.9), transparent);
+      padding: 1.2rem;
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      transform: translateY(100%);
+      transition: 0.3s;
+    }
+    .gallery-card:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+    .gallery-overlay span {
+      background: #FFB703;
+      color: #0F1D38;
+      padding: 5px 15px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+    }
+    
+    /* ========== Contact Form ========== */
+    .contact-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,180,216,0.2);
+    }
+    .form-control-custom {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 50px;
+      padding: 12px 20px;
+      transition: 0.3s;
+    }
+    .form-control-custom:focus {
+      border-color: #00B4D8;
+      box-shadow: 0 0 0 3px rgba(0,180,216,0.1);
+    }
+    
+    /* ========== Footer ========== */
+    .footer {
+      background: #0F1D38;
+      color: #cbd5e1;
+      padding: 2.5rem 0;
+      border-top: 2px solid #FFB703;
+    }
+    .social-icon {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      background: rgba(0,180,216,0.15);
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      color: #48CAE4;
+      margin: 0 4px;
+      transition: 0.3s;
+    }
+    .social-icon:hover {
+      background: #FFB703;
+      color: #0F1D38;
+      transform: translateY(-3px);
+    }
+    
+    /* ========== Floating Buttons ========== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+      transition: 0.3s;
+      z-index: 99;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background: #20b359;
+    }
+    
+    .back-to-top {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background: linear-gradient(135deg, #00B4D8, #7209B7);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: #FFB703;
+      color: #0F1D38;
+    }
+    
+    @media (max-width: 768px) {
+      .hero { padding: 120px 0 90px; min-height: auto; }
+      .hero h1 { font-size: 2.2rem; }
+      .section-title { font-size: 1.8rem; }
+      .hero .lead { font-size: 1rem; }
+      .btn-primary-gradient, .btn-outline-gold { padding: 10px 24px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">بكسل <span>استديو</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" style="border:1px solid #00B4D8;">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">من نحن</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">الخدمات</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">معرض الأعمال</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">اتصل بنا</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-outline-gold rounded-pill px-4">طلب عرض <i class="bi bi-arrow-left-short"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section - النص في المنتصف بشكل كامل -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9 col-xl-8 text-center">
+        <div class="hero-badge">
+          <i class="fas fa-palette me-1"></i> حيث الإبداع يلتقي التقنية
+        </div>
+        <h1>نبني <span class="gradient-text">بكسل</span> تلو الآخر<br>لنصنع مستقبلك الرقمي</h1>
+        <p class="lead text-white-75 my-4 px-lg-4">
+          بكسل استديو تقدم حلولاً رقمية متكاملة تجمع بين الإبداع الفني والتقنية المتطورة، 
+          لنحول أفكاركم إلى تجارب استثنائية تترك أثراً حقيقياً.
+        </p>
+        <div class="hero-buttons d-flex gap-3 justify-content-center flex-wrap">
+          <a href="#services" class="btn btn-primary-gradient">استكشف خدماتنا <i class="bi bi-arrow-left-short"></i></a>
+          <a href="#contact" class="btn btn-outline-gold">تحدث مع فريقنا</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-5">
+  <div class="container py-5">
+    <div class="text-center" data-aos="fade-down">
+      <span class="section-tag">✨ خدماتنا الإبداعية</span>
+      <h2 class="section-title">ما <span>نقدمه</span> لك</h2>
+      <p class="section-subtitle">نقدم حلولاً رقمية شاملة تجمع بين الإبداع والتقنية المتطورة</p>
+    </div>
+    <div class="row g-4 mt-4">
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <h4>تطوير الويب</h4>
+          <p class="text-muted">مواقع وتطبيقات ويب عالية الأداء بأحدث التقنيات.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h4>تطبيقات الجوال</h4>
+          <p class="text-muted">تطبيقات iOS و Android بتجربة مستخدم سلسة.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+          <h4>UI/UX Design</h4>
+          <p class="text-muted">واجهات جذابة وتجارب مستخدم مدروسة بعناية.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-brain"></i></div>
+          <h4>الذكاء الاصطناعي</h4>
+          <p class="text-muted">حلول AI متقدمة لتحليل البيانات وأتمتة العمليات.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5 bg-white">
+  <div class="container py-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 order-lg-2" data-aos="fade-left">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=500&fit=crop" class="img-fluid rounded-4 shadow-lg" alt="فريق بكسل استديو" style="border: 2px solid #FFB703;">
+      </div>
+      <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+        <span class="section-tag">📖 قصتنا</span>
+        <h2 class="section-title">نحن هنا <span>لصنع الفرق</span></h2>
+        <p class="text-muted">بكسل استديو هي وكالة رقمية تأسست عام 2020 بهدف تمكين الشركات من خلال حلول تقنية مبتكرة. فريقنا يجمع بين المبدعين والمطورين لنقدم منتجات رقمية استثنائية تعكس هوية علامتك التجارية.</p>
+        
+        <div class="row mt-4">
+          <div class="col-4 text-center">
+            <div class="stat-number">80+</div>
+            <small class="text-muted">مشروع ناجح</small>
+          </div>
+          <div class="col-4 text-center">
+            <div class="stat-number">50+</div>
+            <small class="text-muted">عميل سعيد</small>
+          </div>
+          <div class="col-4 text-center">
+            <div class="stat-number">4.9</div>
+            <small class="text-muted">تقييم العملاء</small>
+          </div>
+        </div>
+        
+        <div class="mt-4">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+            <div><strong>سرعة في التنفيذ</strong><br><small class="text-muted">نسلم مشاريعك في الوقت المحدد</small></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-headset"></i></div>
+            <div><strong>دعم فني 24/7</strong><br><small class="text-muted">فريق دائم لدعمك بعد الإطلاق</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="py-5">
+  <div class="container py-4">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">🎨 إبداعاتنا</span>
+      <h2 class="section-title">أحدث <span>أعمالنا</span></h2>
+      <p class="section-subtitle">نماذج من مشاريعنا التي تعكس الجودة والإبداع</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-duration="700">
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop" alt="منصة ذكاء اصطناعي">
+          <div class="gallery-overlay"><span>🤖 منصة ذكاء اصطناعي</span></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-duration="700" data-aos-delay="100">
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop" alt="متجر إلكتروني فريد">
+          <div class="gallery-overlay"><span>🛍️ متجر إلكتروني بتجربة فريدة</span></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-duration="700" data-aos-delay="200">
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="لوحة تحليلات">
+          <div class="gallery-overlay"><span>📊 منصة تحليلات متقدمة</span></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-duration="700" data-aos-delay="300">
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop" alt="تطبيق موبايل">
+          <div class="gallery-overlay"><span>📱 تطبيق توصيل ذكي</span></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-duration="700" data-aos-delay="400">
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=600&h=400&fit=crop" alt="هوية بصرية">
+          <div class="gallery-overlay"><span>🎨 هوية بصرية متكاملة</span></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-duration="700" data-aos-delay="500">
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&h=400&fit=crop" alt="واقع معزز">
+          <div class="gallery-overlay"><span>🥽 تطبيق واقع معزز</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5 bg-white">
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center mb-4" data-aos="fade-down">
+        <span class="section-tag">📞 تواصل معنا</span>
+        <h2 class="section-title">لنبدأ <span>مشروعك</span> اليوم</h2>
+        <p>فريقنا جاهز للاستماع إلى فكرتك وتحويلها إلى واقع رقمي مذهل</p>
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8" data-aos="zoom-in">
+        <div class="contact-card">
+          <form id="whatsappForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" id="name" class="form-control form-control-custom" placeholder="الاسم الكامل" required>
+              </div>
+              <div class="col-md-6">
+                <input type="tel" id="phone" class="form-control form-control-custom" placeholder="رقم الجوال (واتساب)" required>
+              </div>
+              <div class="col-12">
+                <input type="email" id="email" class="form-control form-control-custom" placeholder="البريد الإلكتروني" required>
+              </div>
+              <div class="col-12">
+                <textarea id="message" rows="4" class="form-control" style="border-radius:24px; background:#f8fafc; border:1px solid #e2e8f0; padding:12px 20px;" placeholder="أخبرنا عن مشروعك..."></textarea>
+              </div>
+              <div class="col-12 text-center">
+                <button type="submit" class="btn btn-primary-gradient px-5 py-2"><i class="fab fa-whatsapp me-2"></i> إرسال عبر واتساب</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container " style="text-align: center;">
+    
+      
+        <p class="mb-0">&copy; 2025 بكسل استديو - جميع الحقوق محفوظة.</p>
+      
+
+    
+  </div>
+</footer>
+
+<!-- WhatsApp Floating - الرقم المعدل: +972599137164 (تم حذف + والصفر بعد رمز البلد) -->
+<a href="https://wa.me/972599137164?text=مرحباً%20أحتاج%20خدمات%20بكسل%20استديو" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Back to Top -->
+<a href="#" class="back-to-top" id="backTopBtn">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true, offset: 100 });
+  
+  // Smooth scroll
+  document.querySelectorAll('.nav-link, .btn-primary-gradient, .btn-outline-gold').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if(hash && hash.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if(target) {
+          const offset = document.querySelector('.navbar').offsetHeight;
+          window.scrollTo({ top: target.offsetTop - offset - 15, behavior: 'smooth' });
+        }
+        // Close mobile menu
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        if(navbarCollapse.classList.contains('show')) {
+          new bootstrap.Collapse(navbarCollapse).toggle();
+        }
+      }
+    });
+  });
+  
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const top = window.scrollY + 200;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.offsetHeight;
+      if(top >= sectionTop && top < sectionTop + sectionHeight) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if(link.getAttribute('href') === `#${current}`) link.classList.add('active');
+    });
+  });
+  
+  // Back to top
+  const backBtn = document.getElementById('backTopBtn');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 600) backBtn.classList.add('show');
+    else backBtn.classList.remove('show');
+  });
+  backBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  
+  // WhatsApp form submission - الرقم المعدل
+  const form = document.getElementById('whatsappForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('message').value.trim();
+    if(!name || !phone || !email) {
+      alert('الرجاء تعبئة جميع الحقول المطلوبة');
+      return;
+    }
+    // الرقم الجديد: 972599137164 (بدون + وبدون الصفر)
+    const companyNumber = '972599137164';
+    let whatsappMsg = `📢 *رسالة جديدة من بكسل استديو*%0A👤 الاسم: ${name}%0A📞 الجوال: ${phone}%0A✉️ البريد: ${email}%0A💬 الرسالة: ${msg || 'لا توجد رسالة'}%0A%0A✨ نرحب بتواصلكم مع فريق بكسل استديو`;
+    window.open(`https://wa.me/${companyNumber}?text=${whatsappMsg}`, '_blank');
+    form.reset();
+    alert('✓ تم توجيهك إلى واتساب الشركة');
+  });
+</script>
+</body>
+</html>
